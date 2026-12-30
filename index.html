@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="it" data-region="IT">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
-  <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="it-atm-milano — a simple offline counter for phones, tablets and desktops.">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="Calcolatore Abbonamenti ATM Milano (IT 2026): confronta Biglietto singolo (€2,20, Mi1–Mi3), Carnet 10 (€19,50), Mensile (€39/€22/€32,50) e Annuale Urbano (€330/€200/€300, Comune di Milano) con detrazione 730 del 19% 100% in locale.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="it-atm-milano">
-  <meta property="og:description" content="it-atm-milano — a simple offline counter for phones, tablets and desktops.">
-  <title>it-atm-milano</title>
+  <meta property="og:title" content="ATM Milano · Calcolatore Abbonamenti &amp; Detrazione 730 (IT)">
+  <meta property="og:description" content="Conviene il Carnet 10, il Mensile o l'Annuale ATM Milano? Calcolo esatto in centesimi di euro con detrazione IRPEF 730 del 19% (max €47,50).">
+  <title>ATM Milano</title>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-192.png">
@@ -17,6 +17,9 @@
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./download.js"></script>
@@ -24,59 +27,276 @@
   <!-- /web:head -->
 </head>
 <body>
-  <main>
-    <header>
-      <strong dir="ltr">it-atm-milano</strong>
-      <small id="version" dir="ltr"></small>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+  <main data-region="IT">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16"/><circle cx="8.5" cy="14.5" r="1"/><circle cx="15.5" cy="14.5" r="1"/><path d="m8 18-2 3"/><path d="m16 18 2 3"/></svg>
+          <strong id="appTitle" data-text="appTitle">ATM Milano</strong>
+          <span class="region-pill" dir="ltr" data-text="regionBadge">IT · ATM 2026</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Annulla" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Ripeti" disabled>↷</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Guida e impostazioni" aria-haspopup="dialog">?</button>
+      </div>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Tariffe ATM Milano (Urbano Comune di Milano e Mi1–Mi3) in vigore dal 2023-01-09 (confermate 2025/2026) e detrazione 730 del 19% (Art. 15 TUIR). Verifica eventuali aggiornamenti su atm.it e agenziaentrate.gov.it.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span data-text="storageRecoveryMsg">I dati salvati avevano un formato più recente o non leggibile. Sono stati ripristinati i valori predefiniti.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Cancella dati salvati</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Errore imprevisto. Ripristina i campi o ricarica la pagina.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Ripristina</button>
+    </div>
+
+    <div class="workbench-grid">
+      <section class="card hero-card" aria-live="polite">
+        <div class="hero-head">
+          <span class="label" data-text="heroLabel">Titolo ATM Milano più conveniente (12 mesi)</span>
+          <span id="statusPill" class="status-pill" data-status="ok">Annuale Urbano · risparmi 99,00 €</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="bestCostOut" dir="ltr">Annuale Urbano · 282,50 € / anno</output>
+          <span id="savingsInlineOut" class="sub-metric num" dir="ltr">Risparmi 99,00 €/anno rispetto alla 2ª opzione · ~23,54 €/mese (493 viaggi/anno)</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span id="barSingleLabel" class="bar-label" data-text="barSingleLabel">Biglietti singoli (€2,20)</span>
+            <div class="bar-track"><span id="barSingleFill" class="bar-fill bar-option" style="width:100%"></span></div>
+            <strong id="barSingleVal" class="bar-val num" dir="ltr">1.084,60 €</strong>
+          </div>
+          <div class="bar-row">
+            <span id="barCarnetLabel" class="bar-label" data-text="barCarnetLabel">50 × Carnet 10</span>
+            <div class="bar-track"><span id="barCarnetFill" class="bar-fill bar-option" style="width:89.9%"></span></div>
+            <strong id="barCarnetVal" class="bar-val num" dir="ltr">975,00 €</strong>
+          </div>
+          <div class="bar-row">
+            <span id="barMonthlyLabel" class="bar-label" data-text="barMonthlyLabel">11 × Mensile</span>
+            <div class="bar-track"><span id="barMonthlyFill" class="bar-fill bar-option" style="width:35.2%"></span></div>
+            <strong id="barMonthlyVal" class="bar-val num" dir="ltr">381,50 €</strong>
+          </div>
+          <div class="bar-row">
+            <span id="barAnnualLabel" class="bar-label" data-text="barAnnualLabel">1 × Annuale (12 mesi)</span>
+            <div class="bar-track"><span id="barAnnualFill" class="bar-fill bar-option is-winner" style="width:26.0%"></span></div>
+            <strong id="barAnnualVal" class="bar-val num accent-text" dir="ltr">282,50 €</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiTripsLabel">Viaggi stimati / anno</span>
+            <strong id="tripsOut" class="num" dir="ltr">493 viaggi</strong>
+            <small id="tripsSub" class="cell-sub num" dir="ltr">45 viaggi/mese attivo · 5 g/sett.</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiMonthlyLabel">Costo medio / mese</span>
+            <strong id="monthlyOut" class="num accent-text" dir="ltr">23,54 €</strong>
+            <small id="monthlySub" class="cell-sub" data-text="kpiMonthlySubFmt">Media su 12 mesi (netto 730)</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiTaxCreditLabel">Detrazione 730 (19%)</span>
+            <strong id="taxCreditOut" class="num accent-text" dir="ltr">47,50 €</strong>
+            <small id="taxCreditSub" class="cell-sub" data-text="kpiTaxCreditSubPassFmt">Su max €250/anno · solo abbonamenti</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiBreakEvenLabel">Pareggio vs biglietti</span>
+            <strong id="breakEvenOut" class="num" dir="ltr">16 viaggi / mese</strong>
+            <small id="breakEvenSub" class="cell-sub num" dir="ltr">Pareggio Annuale: 129 viaggi/anno</small>
+          </div>
+        </div>
+
+        <p id="insightBanner" class="insight-banner"></p>
+      </section>
+
+      <section class="card controls-card">
+        <div class="field">
+          <span class="label" data-text="presetLabel">Scenari rapidi (4 profili)</span>
+          <div class="preset-grid-4" role="group">
+            <button id="presetOccasionalBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetOccasional">Saltuario · Carnet</button>
+            <button id="presetHybridBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetHybrid">Ibrido · 7 mesi</button>
+            <button id="presetFulltimeBtn" type="button" class="preset-btn" aria-pressed="true" data-text="presetFulltime">Full-time · 11 mesi</button>
+            <button id="presetUnder27Btn" type="button" class="preset-btn" aria-pressed="false" data-text="presetUnder27">Under 27 · Annuale</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label" data-text="fareTierLabel">Profilo tariffario Urbano (Comune di Milano)</span>
+          <div class="seg-row-3" role="group">
+            <button type="button" class="seg-btn" data-fare-tier="ordinary" aria-pressed="true" data-text="tierOrdinary">Ordinario (€39 / €330)</button>
+            <button type="button" class="seg-btn" data-fare-tier="under27" aria-pressed="false" data-text="tierUnder27">Under 27 (€22 / €200)</button>
+            <button type="button" class="seg-btn" data-fare-tier="senior" aria-pressed="false" data-text="tierSenior">Senior 65+ (€32,50 / €300)</button>
+          </div>
+          <small id="tierHint" class="tier-hint">Abbonamenti validi nel Comune di Milano (€39 / €330; Mi1–Mi3 €50 / €460). Singolo €2,20 e Carnet 10 €19,50 valgono in Mi1–Mi3.</small>
+        </div>
+
+        <div class="field">
+          <span class="label" data-text="taxCreditLabel">Detrazione IRPEF 730 del 19% (Art. 15 TUIR, max €250/anno)</span>
+          <div class="seg-row-2" role="group">
+            <button type="button" class="seg-btn" data-tax-credit="yes" aria-pressed="true" data-text="taxCreditYes">Sì · 19% (max €47,50)</button>
+            <button type="button" class="seg-btn" data-tax-credit="no" aria-pressed="false" data-text="taxCreditNo">No · €0 (es. forfettario/contanti)</button>
+          </div>
+          <small id="taxCreditHint" class="tier-hint">Applicata solo a Mensile e Annuale pagati con mezzi tracciabili (righi E8–E10 cod. 40). Redditi &gt; €75.000 soggetti al tetto Art. 16-ter TUIR.</small>
+        </div>
+
+        <div class="field">
+          <label for="activeMonthsInput" class="label" data-text="activeMonthsLabel">Mesi attivi di viaggio all'anno (1–12)</label>
+          <div class="stepper">
+            <button id="activeMonthsDown" type="button" aria-label="-1">−1</button>
+            <input size="1" id="activeMonthsInput" type="text" inputmode="numeric" autocomplete="off" data-min="1" data-max="12" value="11" dir="ltr">
+            <button id="activeMonthsUp" type="button" aria-label="+1">+1</button>
+          </div>
+        </div>
+
+        <div class="days-grid-2">
+          <div class="field">
+            <label for="weekdayDaysInput" class="label" data-text="weekdayDaysLabel">Giorni feriali / settimana (0–5)</label>
+            <div class="stepper">
+              <button id="weekdayDaysDown" type="button" aria-label="-1">−1</button>
+              <input size="1" id="weekdayDaysInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="5" value="4" dir="ltr">
+              <button id="weekdayDaysUp" type="button" aria-label="+1">+1</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="weekendDaysInput" class="label" data-text="weekendDaysLabel">Giorni weekend / settimana (0–2)</label>
+            <div class="stepper">
+              <button id="weekendDaysDown" type="button" aria-label="-1">−1</button>
+              <input size="1" id="weekendDaysInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="2" value="1" dir="ltr">
+              <button id="weekendDaysUp" type="button" aria-label="+1">+1</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="extraTripsInput" class="label" data-text="extraTripsLabel">Viaggi extra al mese attivo (0–40)</label>
+          <div class="stepper">
+            <button id="extraTripsDown" type="button" aria-label="-1">−1</button>
+            <input size="1" id="extraTripsInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="40" value="2" dir="ltr">
+            <button id="extraTripsUp" type="button" aria-label="+1">+1</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card actions-card">
+        <p class="statutory-bar" data-text="formulaRuleBar">Centesimi di euro esatti (BigInt) · Stima 30 g/mese vs Annuale 12 mesi (365/366 g) · 4 strategie pure · 730 19% solo su abbonamenti</p>
+        <div class="trace-meta" dir="ltr">
+          <span data-text="traceLabel">Regole attive:</span>
+          <code id="traceRuleVal">it-atm-milano-2023-2026 · 2026-12-30</code>
+        </div>
+
+        <button id="shareIncludeScenarioBtn" type="button" class="privacy-optin-btn" aria-pressed="false">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span data-text="shareIncludeScenarioLabel">Includi i miei giorni, mesi e link # nella condivisione</span>
+        </button>
+
+        <div class="action-row">
+          <button id="shareBtn" type="button" class="btn-primary">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+            <span data-text="shareResultBtn">Condividi</span>
+          </button>
+          <button id="copySummary" type="button" class="btn-secondary">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-text="copySummary">Copia</span>
+          </button>
+          <button id="exportCsvBtn" type="button" class="btn-ghost" data-text="exportCsvBtn">CSV</button>
+          <button id="printBtn" type="button" class="btn-ghost" data-text="printBtn">Stampa</button>
+          <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Ripristina</button>
+        </div>
+
+        <div id="copyFallbackBox" class="copy-fallback" hidden>
+          <div class="copy-fallback-head">
+            <label for="copyFallbackArea" data-text="copyManualHint">Seleziona e copia il riepilogo:</label>
+            <button id="closeCopyFallbackBtn" type="button" class="btn-ghost" data-text="close">Chiudi</button>
+          </div>
+          <textarea id="copyFallbackArea" rows="4" readonly></textarea>
+        </div>
+
+        <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+      </section>
+    </div>
   </main>
+
   <dialog aria-labelledby="guide">
     <form method="dialog">
-      <h2 id="guide" data-text="help">Help</h2>
-      <button id="close" aria-label="Close">×</button>
+      <h2 id="guide" data-text="help">Guida e impostazioni</h2>
+      <button id="close" aria-label="Chiudi">×</button>
     </form>
+
     <div class="lang-row">
-      <label for="language" data-text="language">Language</label>
-      <select id="language" aria-label="Language"></select>
+      <label for="language" data-text="language">Lingua</label>
+      <select id="language" aria-label="Lingua"></select>
     </div>
-    <button id="share" type="button" data-text="share">Share</button>
+
+    <button id="share" type="button" class="share-top-btn">
+      <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+      <span data-text="share">Condividi link app</span>
+    </button>
+
+    <section class="help-section">
+      <h3 data-text="rulesHeading">Tariffe ufficiali ATM Milano (dal 2023-01-09, 2025/2026)</h3>
+      <p data-text="rulesBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="scopeHeading">Detrazione 730 (19%), limiti reddito, strategie pure e casi esclusi</h3>
+      <p data-text="scopeBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="disclaimerHeading">Avvertenza e privacy</h3>
+      <p data-text="disclaimerBody"></p>
+    </section>
+
     <!-- web:install -->
-    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <button id="update" type="button" data-text="checkUpdate" hidden>Verifica aggiornamenti e installa</button>
     <p data-text="browserUpdates"></p>
     <span id="updateStatus" role="status"></span>
     <a id="offline" href="./offline.html" download="it-atm-milano.html">
-      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+      <span data-text="download">Scarica HTML offline</span> <small dir="ltr">Ctrl+S · ⌘S</small>
     </a>
     <p data-text="downloadHelp"></p>
     <details id="versions">
-      <summary data-text="pastTitle">Version history</summary>
-      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <summary data-text="pastTitle">Cronologia versioni</summary>
+      <div class="current-version"><span data-text="pastCurrent">Versione attiva</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
       <p data-text="pastHint"></p>
       <p id="versionNotice" role="status" hidden></p>
       <ul id="pastVersions"></ul>
-      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Mostra tutte le versioni</button>
     </details>
     <h3>iPhone / iPad</h3>
     <p data-text="installApple"></p>
     <h3>Android</h3>
     <p data-text="installAndroid"></p>
     <!-- /web:install -->
+
     <footer>
       <p data-text="author"></p>
       <div class="footer-links">
-        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
-        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=it-atm-milano&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Altre app di TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=it-atm-milano&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Segnala un bug / suggerimenti</a>
         <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
       </div>
     </footer>
   </dialog>
-  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undo">Annulla</button>
+  </div>
 </body>
 </html>

@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "sourceVersion": "calculator-kit-1.0.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "IT-ATM-AMOUNT-001: Exact whole integer parser (0..100000) for trip/month counts, rejecting decimals, grouping dots, commas, and negatives",
+      "regional": true
+    },
+    "activeMonthsField": {
+      "kind": "field",
+      "basis": "IT-ATM-FIELD-MONTHS-001: activeMonths accepts whole integers 1..12 and retracts monthlyNetCents on empty, 0, negative, decimal, or >12",
+      "regional": true
+    },
+    "weekdayDaysField": {
+      "kind": "field",
+      "basis": "IT-ATM-FIELD-WEEKDAYS-001: weekdayDays accepts whole integers 0..5 and retracts weeklyCommuteDays on invalid/out-of-range values",
+      "regional": true
+    },
+    "weekendDaysField": {
+      "kind": "field",
+      "basis": "IT-ATM-FIELD-WEEKEND-001: weekendDays accepts whole integers 0..2 (keeping weekday+weekend <= 7) and retracts on invalid values",
+      "regional": true
+    },
+    "extraTripsField": {
+      "kind": "field",
+      "basis": "IT-ATM-FIELD-EXTRA-001: extraTripsPerMonth accepts whole integers 0..40 and retracts totalTripsPerActiveMonth on invalid values",
+      "regional": true
+    },
+    "singleToCarnet9TripsCliff": {
+      "kind": "boundary",
+      "basis": "IT-ATM-BOUNDARY-SINGLE-CARNET-9: Ordinary 1-month flips from Single (8 trips = €17.60) to Carnet 10 (9 trips = €19.50)",
+      "regional": true
+    },
+    "monthlyToAnnual8v9MonthsCliff": {
+      "kind": "boundary",
+      "basis": "IT-ATM-BOUNDARY-MONTHLY-ANNUAL-9M: Ordinary commuter flips from 8×Monthly (€264.50 net) to Annual (€282.50 net at 9m and 10m)",
+      "regional": true
+    },
+    "under27MonthlyToAnnual9v10MonthsCliff": {
+      "kind": "boundary",
+      "basis": "IT-ATM-BOUNDARY-UNDER27-10M: Under 27 flips from 9×Monthly (€160.38 net) to Annual (€162.00 net at 10m and 11m)",
+      "regional": true
+    }
+  }
+}

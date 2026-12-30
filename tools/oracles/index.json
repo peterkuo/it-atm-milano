@@ -1,0 +1,924 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "it-atm-milano",
+  "cases": [
+    {
+      "id": "IT-ATM-01-DEFAULT-FULLTIME-11M-ANNUAL-WINS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "it-atm-milano-2023-2026",
+      "sourceRefs": [
+        "ATM-Milano-Mi1-Mi3-2023-01-09-Ordinary-2.20-19.50-39-330EUR",
+        "TUIR-Art15-c1-i-decies-19pct-250EUR"
+      ],
+      "input": {
+        "fareTier": "ordinary",
+        "applyTaxCredit730": "yes",
+        "activeMonths": "11",
+        "weekdayDays": "4",
+        "weekendDays": "1",
+        "extraTripsPerMonth": "2"
+      },
+      "expected": {
+        "singleFareCents": "220",
+        "carnetFareCents": "1950",
+        "monthlyFareCents": "3900",
+        "annualFareCents": "33000",
+        "weeklyCommuteDays": "5",
+        "commuteTripsPer30d": "43",
+        "totalTripsPerActiveMonth": "45",
+        "totalAnnualTrips": "493",
+        "singleTotalCents": "108460",
+        "carnetCount": "50",
+        "carnetTotalCents": "97500",
+        "monthlyCount": "11",
+        "monthlyGrossCents": "42900",
+        "monthlyTaxCreditCents": "4750",
+        "monthlyNetCents": "38150",
+        "annualGrossCents": "33000",
+        "annualTaxCreditCents": "4750",
+        "annualNetCents": "28250",
+        "cheapestOptionCode": "3",
+        "bestCostCents": "28250",
+        "secondBestCostCents": "38150",
+        "savingsVsNextBestCents": "9900",
+        "savingsVsSingleCents": "80210",
+        "winnerTaxCreditCents": "4750",
+        "effectiveMonthlyCostCents": "2354",
+        "breakEvenSingleVsMonthlyTrips": "16",
+        "breakEvenSingleVsAnnualTrips": "129"
+      },
+      "derivation": [
+        "ATM Milano Urbano (Comune di Milano passes €39/€330; Mi1–Mi3 single €2.20 / carnet €19.50, effective 2023-01-09).",
+        "Single-step annual trips: round_half_up(10 × 330 / 7) + 11 × 2 = 471 + 22 = 493 trips.",
+        "Annual net €330.00 - €47.50 (19% of €250 cap) = €282.50 beats 11×Monthly net €381.50 by €99.00; monthly net break-even = ceil(38150 / (11×220)) = 16 trips/mo."
+      ]
+    },
+    {
+      "id": "IT-ATM-02-OCCASIONAL-1WD-CARNET-WINS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "it-atm-milano-2023-2026",
+      "sourceRefs": [
+        "ATM-Milano-Mi1-Mi3-Carnet10-19.50EUR"
+      ],
+      "input": {
+        "fareTier": "ordinary",
+        "applyTaxCredit730": "yes",
+        "activeMonths": "11",
+        "weekdayDays": "1",
+        "weekendDays": "0",
+        "extraTripsPerMonth": "2"
+      },
+      "expected": {
+        "weeklyCommuteDays": "1",
+        "commuteTripsPer30d": "9",
+        "totalTripsPerActiveMonth": "11",
+        "totalAnnualTrips": "116",
+        "singleTotalCents": "25520",
+        "carnetCount": "12",
+        "carnetTotalCents": "23400",
+        "monthlyNetCents": "38150",
+        "annualNetCents": "28250",
+        "cheapestOptionCode": "1",
+        "bestCostCents": "23400",
+        "secondBestCostCents": "25520",
+        "savingsVsNextBestCents": "2120",
+        "savingsVsSingleCents": "2120",
+        "winnerTaxCreditCents": "0",
+        "effectiveMonthlyCostCents": "1950"
+      },
+      "derivation": [
+        "Annual trips: round_half_up(2 × 330 / 7) + 22 = 94 + 22 = 116 trips.",
+        "12 carnets × €19.50 = €234.00 (no 730 credit) beats Single (€255.20) by €21.20 and Annual net (€282.50)."
+      ]
+    },
+    {
+      "id": "IT-ATM-03-HYBRID-7M-MONTHLY-WINS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "it-atm-milano-2023-2026",
+      "sourceRefs": [
+        "ATM-Milano-Mi1-Mi3-Monthly-39EUR",
+        "TUIR-Art15-c1-i-decies-19pct-250EUR"
+      ],
+      "input": {
+        "fareTier": "ordinary",
+        "applyTaxCredit730": "yes",
+        "activeMonths": "7",
+        "weekdayDays": "3",
+        "weekendDays": "0",
+        "extraTripsPerMonth": "2"
+      },
+      "expected": {
+        "weeklyCommuteDays": "3",
+        "commuteTripsPer30d": "26",
+        "totalTripsPerActiveMonth": "28",
+        "totalAnnualTrips": "194",
+        "singleTotalCents": "42680",
+        "carnetCount": "20",
+        "carnetTotalCents": "39000",
+        "monthlyGrossCents": "27300",
+        "monthlyTaxCreditCents": "4750",
+        "monthlyNetCents": "22550",
+        "annualNetCents": "28250",
+        "cheapestOptionCode": "2",
+        "bestCostCents": "22550",
+        "secondBestCostCents": "28250",
+        "savingsVsNextBestCents": "5700",
+        "savingsVsSingleCents": "20130",
+        "winnerTaxCreditCents": "4750",
+        "effectiveMonthlyCostCents": "1879"
+      },
+      "derivation": [
+        "7 active months × €39.00 = €273.00 gross; capped at €250 -> €47.50 credit -> €225.50 net.",
+        "Beats Annual net (€282.50) by €57.00."
+      ]
+    },
+    {
+      "id": "IT-ATM-04-UNDER27-10M-ANNUAL-PARTIAL-730",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "it-atm-milano-2023-2026",
+      "sourceRefs": [
+        "ATM-Milano-Under27-22-200EUR",
+        "TUIR-Art15-c1-i-decies-19pct-PartialCap"
+      ],
+      "input": {
+        "fareTier": "under27",
+        "applyTaxCredit730": "yes",
+        "activeMonths": "10",
+        "weekdayDays": "4",
+        "weekendDays": "1",
+        "extraTripsPerMonth": "4"
+      },
+      "expected": {
+        "monthlyFareCents": "2200",
+        "annualFareCents": "20000",
+        "totalAnnualTrips": "469",
+        "singleTotalCents": "103180",
+        "carnetCount": "47",
+        "carnetTotalCents": "91650",
+        "monthlyGrossCents": "22000",
+        "monthlyTaxCreditCents": "4180",
+        "monthlyNetCents": "17820",
+        "annualGrossCents": "20000",
+        "annualTaxCreditCents": "3800",
+        "annualNetCents": "16200",
+        "cheapestOptionCode": "3",
+        "bestCostCents": "16200",
+        "secondBestCostCents": "17820",
+        "savingsVsNextBestCents": "1620",
+        "winnerTaxCreditCents": "3800",
+        "effectiveMonthlyCostCents": "1350",
+        "breakEvenSingleVsMonthlyTrips": "9",
+        "breakEvenSingleVsAnnualTrips": "74"
+      },
+      "derivation": [
+        "Under 27 Annual €200.00 is below €250 cap -> 19% credit = €38.00 -> €162.00 net.",
+        "10×Monthly €220.00 -> 19% credit = €41.80 -> €178.20 net. Annual wins by €16.20."
+      ]
+    },
+    {
+      "id": "IT-ATM-05-SINGLE-8-TRIPS-BEATS-CARNET",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "it-atm-milano-2023-2026",
+      "sourceRefs": [
+        "ATM-Milano-Single-vs-Carnet-8Trips"
+      ],
+      "input": {
+        "fareTier": "ordinary",
+        "applyTaxCredit730": "yes",
+        "activeMonths": "1",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPerMonth": "8"
+      },
+      "expected": {
+        "totalAnnualTrips": "8",
+        "singleTotalCents": "1760",
+        "carnetCount": "1",
+        "carnetTotalCents": "1950",
+        "monthlyGrossCents": "3900",
+        "monthlyTaxCreditCents": "741",
+        "monthlyNetCents": "3159",
+        "cheapestOptionCode": "0",
+        "bestCostCents": "1760",
+        "secondBestCostCents": "1950",
+        "savingsVsNextBestCents": "190",
+        "winnerTaxCreditCents": "0"
+      },
+      "derivation": [
+        "8 single trips × €2.20 = €17.60 beats 1 Carnet 10 (€19.50) by €1.90."
+      ]
+    },
+    {
+      "id": "IT-ATM-06-CARNET-9-TRIPS-BEATS-SINGLE",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "it-atm-milano-2023-2026",
+      "sourceRefs": [
+        "ATM-Milano-Single-vs-Carnet-9Trips"
+      ],
+      "input": {
+        "fareTier": "ordinary",
+        "applyTaxCredit730": "yes",
+        "activeMonths": "1",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPerMonth": "9"
+      },
+      "expected": {
+        "totalAnnualTrips": "9",
+        "singleTotalCents": "1980",
+        "carnetCount": "1",
+        "carnetTotalCents": "1950",
+        "cheapestOptionCode": "1",
+        "bestCostCents": "1950",
+        "secondBestCostCents": "1980",
+        "savingsVsNextBestCents": "30",
+        "winnerTaxCreditCents": "0"
+      },
+      "derivation": [
+        "9 single trips × €2.20 = €19.80 exceeds 1 Carnet 10 (€19.50); Carnet wins by €0.30."
+      ]
+    },
+    {
+      "id": "IT-ATM-07-ORDINARY-NO-730-11M-ANNUAL",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "it-atm-milano-2023-2026",
+      "sourceRefs": [
+        "ATM-Milano-Ordinary-No-730-Credit"
+      ],
+      "input": {
+        "fareTier": "ordinary",
+        "applyTaxCredit730": "no",
+        "activeMonths": "11",
+        "weekdayDays": "4",
+        "weekendDays": "1",
+        "extraTripsPerMonth": "2"
+      },
+      "expected": {
+        "monthlyGrossCents": "42900",
+        "monthlyTaxCreditCents": "0",
+        "monthlyNetCents": "42900",
+        "annualGrossCents": "33000",
+        "annualTaxCreditCents": "0",
+        "annualNetCents": "33000",
+        "cheapestOptionCode": "3",
+        "bestCostCents": "33000",
+        "secondBestCostCents": "42900",
+        "savingsVsNextBestCents": "9900",
+        "winnerTaxCreditCents": "0",
+        "effectiveMonthlyCostCents": "2750",
+        "breakEvenSingleVsAnnualTrips": "150"
+      },
+      "derivation": [
+        "With 730 disabled (e.g. forfettario/incapiente/cash), Annual €330.00 beats 11×Monthly €429.00 by €99.00; break-even vs single = ceil(330/2.20) = 150 trips."
+      ]
+    },
+    {
+      "id": "IT-ATM-08-ORDINARY-8M-MONTHLY-VS-ANNUAL-CLIFF",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "it-atm-milano-2023-2026",
+      "sourceRefs": [
+        "ATM-Milano-Ordinary-8Months-MonthlyWins"
+      ],
+      "input": {
+        "fareTier": "ordinary",
+        "applyTaxCredit730": "yes",
+        "activeMonths": "8",
+        "weekdayDays": "4",
+        "weekendDays": "0",
+        "extraTripsPerMonth": "2"
+      },
+      "expected": {
+        "totalAnnualTrips": "290",
+        "monthlyGrossCents": "31200",
+        "monthlyTaxCreditCents": "4750",
+        "monthlyNetCents": "26450",
+        "annualNetCents": "28250",
+        "cheapestOptionCode": "2",
+        "bestCostCents": "26450",
+        "secondBestCostCents": "28250",
+        "savingsVsNextBestCents": "1800",
+        "winnerTaxCreditCents": "4750"
+      },
+      "derivation": [
+        "8×€39 = €312.00 gross - €47.50 = €264.50 net beats Annual net €282.50 by €18.00."
+      ]
+    },
+    {
+      "id": "IT-ATM-09-ORDINARY-9M-ANNUAL-BEATS-MONTHLY",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "it-atm-milano-2023-2026",
+      "sourceRefs": [
+        "ATM-Milano-Ordinary-9Months-AnnualWins"
+      ],
+      "input": {
+        "fareTier": "ordinary",
+        "applyTaxCredit730": "yes",
+        "activeMonths": "9",
+        "weekdayDays": "4",
+        "weekendDays": "0",
+        "extraTripsPerMonth": "2"
+      },
+      "expected": {
+        "totalAnnualTrips": "327",
+        "monthlyGrossCents": "35100",
+        "monthlyTaxCreditCents": "4750",
+        "monthlyNetCents": "30350",
+        "annualNetCents": "28250",
+        "cheapestOptionCode": "3",
+        "bestCostCents": "28250",
+        "secondBestCostCents": "30350",
+        "savingsVsNextBestCents": "2100",
+        "winnerTaxCreditCents": "4750"
+      },
+      "derivation": [
+        "9×€39 = €351.00 gross - €47.50 = €303.50 net; Annual net €282.50 wins by €21.00."
+      ]
+    },
+    {
+      "id": "IT-ATM-10-SENIOR-11M-ANNUAL-WITH-730",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "it-atm-milano-2023-2026",
+      "sourceRefs": [
+        "ATM-Milano-Senior-32.50-300EUR",
+        "TUIR-Art15-c1-i-decies-19pct-250EUR"
+      ],
+      "input": {
+        "fareTier": "senior",
+        "applyTaxCredit730": "yes",
+        "activeMonths": "11",
+        "weekdayDays": "4",
+        "weekendDays": "0",
+        "extraTripsPerMonth": "2"
+      },
+      "expected": {
+        "monthlyFareCents": "3250",
+        "annualFareCents": "30000",
+        "monthlyGrossCents": "35750",
+        "monthlyTaxCreditCents": "4750",
+        "monthlyNetCents": "31000",
+        "annualGrossCents": "30000",
+        "annualTaxCreditCents": "4750",
+        "annualNetCents": "25250",
+        "cheapestOptionCode": "3",
+        "bestCostCents": "25250",
+        "secondBestCostCents": "31000",
+        "savingsVsNextBestCents": "5750",
+        "winnerTaxCreditCents": "4750",
+        "breakEvenSingleVsMonthlyTrips": "13",
+        "breakEvenSingleVsAnnualTrips": "115"
+      },
+      "derivation": [
+        "Senior 65+ Ordinary Annual €300.00 - €47.50 = €252.50 net beats 11×Monthly net €310.00 by €57.50."
+      ]
+    },
+    {
+      "id": "IT-ATM-11-SENIOR-9M-MONTHLY-BEATS-ANNUAL",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "it-atm-milano-2023-2026",
+      "sourceRefs": [
+        "ATM-Milano-Senior-9Months-MonthlyWins"
+      ],
+      "input": {
+        "fareTier": "senior",
+        "applyTaxCredit730": "yes",
+        "activeMonths": "9",
+        "weekdayDays": "4",
+        "weekendDays": "0",
+        "extraTripsPerMonth": "2"
+      },
+      "expected": {
+        "monthlyGrossCents": "29250",
+        "monthlyTaxCreditCents": "4750",
+        "monthlyNetCents": "24500",
+        "annualNetCents": "25250",
+        "cheapestOptionCode": "2",
+        "bestCostCents": "24500",
+        "secondBestCostCents": "25250",
+        "savingsVsNextBestCents": "750",
+        "winnerTaxCreditCents": "4750"
+      },
+      "derivation": [
+        "Senior 9×€32.50 = €292.50 gross - €47.50 = €245.00 net beats Annual net €252.50 by €7.50."
+      ]
+    },
+    {
+      "id": "IT-ATM-12-UNDER27-9M-MONTHLY-BEATS-ANNUAL",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "it-atm-milano-2023-2026",
+      "sourceRefs": [
+        "ATM-Milano-Under27-9Months-MonthlyWins"
+      ],
+      "input": {
+        "fareTier": "under27",
+        "applyTaxCredit730": "yes",
+        "activeMonths": "9",
+        "weekdayDays": "4",
+        "weekendDays": "0",
+        "extraTripsPerMonth": "2"
+      },
+      "expected": {
+        "monthlyGrossCents": "19800",
+        "monthlyTaxCreditCents": "3762",
+        "monthlyNetCents": "16038",
+        "annualGrossCents": "20000",
+        "annualTaxCreditCents": "3800",
+        "annualNetCents": "16200",
+        "cheapestOptionCode": "2",
+        "bestCostCents": "16038",
+        "secondBestCostCents": "16200",
+        "savingsVsNextBestCents": "162",
+        "winnerTaxCreditCents": "3762"
+      },
+      "derivation": [
+        "Under 27 9×€22 = €198.00 gross; 19% = €37.62 -> €160.38 net beats Annual net €162.00 by €1.62."
+      ]
+    },
+    {
+      "id": "IT-ATM-13-ORDINARY-NO-730-1M-20TRIPS-EXACT-TIE",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "it-atm-milano-2023-2026",
+      "sourceRefs": [
+        "ATM-Milano-ExactTie-Carnet2-vs-Monthly1"
+      ],
+      "input": {
+        "fareTier": "ordinary",
+        "applyTaxCredit730": "no",
+        "activeMonths": "1",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPerMonth": "20"
+      },
+      "expected": {
+        "totalAnnualTrips": "20",
+        "singleTotalCents": "4400",
+        "carnetCount": "2",
+        "carnetTotalCents": "3900",
+        "monthlyNetCents": "3900",
+        "cheapestOptionCode": "1",
+        "bestCostCents": "3900",
+        "secondBestCostCents": "3900",
+        "savingsVsNextBestCents": "0",
+        "winnerTaxCreditCents": "0"
+      },
+      "derivation": [
+        "Without 730 credit, 2 Carnets (€39.00) == 1 Monthly Pass (€39.00). Tie-break selects Carnet (code 1) with €0.00 savings."
+      ]
+    },
+    {
+      "id": "IT-ATM-14-ZERO-TRIPS-BOUNDARY",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "it-atm-milano-2023-2026",
+      "sourceRefs": [
+        "ATM-Milano-ZeroTrips-Boundary"
+      ],
+      "input": {
+        "fareTier": "ordinary",
+        "applyTaxCredit730": "yes",
+        "activeMonths": "12",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPerMonth": "0"
+      },
+      "expected": {
+        "weeklyCommuteDays": "0",
+        "totalAnnualTrips": "0",
+        "singleTotalCents": "0",
+        "carnetCount": "0",
+        "carnetTotalCents": "0",
+        "cheapestOptionCode": "0",
+        "bestCostCents": "0",
+        "secondBestCostCents": "0",
+        "savingsVsNextBestCents": "0",
+        "winnerTaxCreditCents": "0",
+        "effectiveMonthlyCostCents": "0"
+      },
+      "derivation": [
+        "0 annual trips -> €0.00 for Single and Carnet; tie-break returns Single (code 0), €0.00/year."
+      ]
+    },
+    {
+      "id": "IT-ATM-15-MAX-BOUNDARY-12M-7DAYS-40EXTRA",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "it-atm-milano-2023-2026",
+      "sourceRefs": [
+        "ATM-Milano-MaxInput-Boundary"
+      ],
+      "input": {
+        "fareTier": "ordinary",
+        "applyTaxCredit730": "yes",
+        "activeMonths": "12",
+        "weekdayDays": "5",
+        "weekendDays": "2",
+        "extraTripsPerMonth": "40"
+      },
+      "expected": {
+        "weeklyCommuteDays": "7",
+        "totalAnnualTrips": "1200",
+        "singleTotalCents": "264000",
+        "carnetCount": "120",
+        "carnetTotalCents": "234000",
+        "monthlyGrossCents": "46800",
+        "monthlyNetCents": "42050",
+        "annualNetCents": "28250",
+        "cheapestOptionCode": "3",
+        "bestCostCents": "28250",
+        "secondBestCostCents": "42050",
+        "savingsVsNextBestCents": "13800",
+        "winnerTaxCreditCents": "4750"
+      },
+      "derivation": [
+        "Max inputs (12m, 5wd+2we=7d/wk, 40 extra/m): round_half_up(14 × 360 / 7) + 480 = 720 + 480 = 1200 trips. Annual net €282.50 saves €138.00 vs 12×Monthly net."
+      ]
+    },
+    {
+      "id": "IT-ATM-16-SINGLE-ROUNDING-GUARD-12M-1WD-2EXTRA",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "it-atm-milano-2023-2026",
+      "sourceRefs": [
+        "ATM-Milano-SingleStepRounding-Guard"
+      ],
+      "input": {
+        "fareTier": "ordinary",
+        "applyTaxCredit730": "yes",
+        "activeMonths": "12",
+        "weekdayDays": "1",
+        "weekendDays": "0",
+        "extraTripsPerMonth": "2"
+      },
+      "expected": {
+        "commuteTripsPer30d": "9",
+        "totalTripsPerActiveMonth": "11",
+        "totalAnnualTrips": "127",
+        "singleTotalCents": "27940",
+        "carnetCount": "13",
+        "carnetTotalCents": "25350",
+        "annualNetCents": "28250",
+        "cheapestOptionCode": "1",
+        "bestCostCents": "25350",
+        "secondBestCostCents": "27940",
+        "savingsVsNextBestCents": "2590",
+        "winnerTaxCreditCents": "0"
+      },
+      "derivation": [
+        "Single-step annual rounding: round_half_up(2 × 360 / 7) + 24 = 103 + 24 = 127 trips (avoids per-month rounding amplification of 12×11=132).",
+        "13 carnets = €253.50 beats Single (€279.40) by €25.90."
+      ]
+    },
+    {
+      "id": "IT-ATM-17-1M-15TRIPS-730-MONTHLY-NET-BREAKEVEN",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "it-atm-milano-2023-2026",
+      "sourceRefs": [
+        "ATM-Milano-Urbano-Monthly-39EUR",
+        "TUIR-Art15-c1-i-decies-19pct-NetBreakEven"
+      ],
+      "input": {
+        "fareTier": "ordinary",
+        "applyTaxCredit730": "yes",
+        "activeMonths": "1",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPerMonth": "15"
+      },
+      "expected": {
+        "totalAnnualTrips": "15",
+        "singleTotalCents": "3300",
+        "carnetCount": "2",
+        "carnetTotalCents": "3900",
+        "monthlyGrossCents": "3900",
+        "monthlyTaxCreditCents": "741",
+        "monthlyNetCents": "3159",
+        "cheapestOptionCode": "2",
+        "bestCostCents": "3159",
+        "secondBestCostCents": "3300",
+        "savingsVsNextBestCents": "141",
+        "winnerTaxCreditCents": "741",
+        "breakEvenSingleVsMonthlyTrips": "15"
+      },
+      "derivation": [
+        "1 active month with 15 trips and 730 ON: Single = 15 × €2.20 = €33.00 vs Monthly net = €39.00 - €7.41 (19%) = €31.59.",
+        "Monthly wins by €1.41; net monthly break-even = ceil(3159 / (1 × 220)) = 15 trips/mo."
+      ]
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "basis": "IT-ATM-AMOUNT-001: Exact whole integer parser (0..100000) for trip/month counts, rejecting decimals, grouping dots, commas, and negatives",
+      "digits": 0,
+      "decimal": ",",
+      "group": ".",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "min": "0",
+      "max": "100000",
+      "grouped": [
+        "1.200",
+        null
+      ],
+      "extra": [
+        [
+          "12,5",
+          null
+        ],
+        [
+          "12.0",
+          null
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "12",
+          12
+        ],
+        [
+          "100001",
+          null
+        ]
+      ]
+    },
+    "fields": {
+      "activeMonthsField": {
+        "basis": "IT-ATM-FIELD-MONTHS-001: activeMonths accepts whole integers 1..12 and retracts monthlyNetCents on empty, 0, negative, decimal, or >12",
+        "field": "activeMonths",
+        "outputId": "monthlyNetCents",
+        "valid": [
+          "11",
+          38150
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "11,5",
+            null
+          ],
+          [
+            "13",
+            null
+          ],
+          [
+            "1",
+            3159
+          ],
+          [
+            "12",
+            42050
+          ]
+        ]
+      },
+      "weekdayDaysField": {
+        "basis": "IT-ATM-FIELD-WEEKDAYS-001: weekdayDays accepts whole integers 0..5 and retracts weeklyCommuteDays on invalid/out-of-range values",
+        "field": "weekdayDays",
+        "outputId": "weeklyCommuteDays",
+        "valid": [
+          "4",
+          5
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "4,5",
+            null
+          ],
+          [
+            "6",
+            null
+          ],
+          [
+            "0",
+            1
+          ],
+          [
+            "5",
+            6
+          ]
+        ]
+      },
+      "weekendDaysField": {
+        "basis": "IT-ATM-FIELD-WEEKEND-001: weekendDays accepts whole integers 0..2 (keeping weekday+weekend <= 7) and retracts on invalid values",
+        "field": "weekendDays",
+        "outputId": "weeklyCommuteDays",
+        "valid": [
+          "1",
+          5
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "1,5",
+            null
+          ],
+          [
+            "3",
+            null
+          ],
+          [
+            "0",
+            4
+          ],
+          [
+            "2",
+            6
+          ]
+        ]
+      },
+      "extraTripsField": {
+        "basis": "IT-ATM-FIELD-EXTRA-001: extraTripsPerMonth accepts whole integers 0..40 and retracts totalTripsPerActiveMonth on invalid values",
+        "field": "extraTripsPerMonth",
+        "outputId": "totalTripsPerActiveMonth",
+        "valid": [
+          "2",
+          45
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "2,5",
+            null
+          ],
+          [
+            "41",
+            null
+          ],
+          [
+            "0",
+            43
+          ],
+          [
+            "40",
+            83
+          ]
+        ]
+      }
+    },
+    "boundaries": {
+      "singleToCarnet9TripsCliff": {
+        "basis": "IT-ATM-BOUNDARY-SINGLE-CARNET-9: Ordinary 1-month flips from Single (8 trips = €17.60) to Carnet 10 (9 trips = €19.50)",
+        "field": "extraTripsPerMonth",
+        "outputId": "cheapestOptionCode",
+        "before": [
+          {
+            "fareTier": "ordinary",
+            "applyTaxCredit730": "yes",
+            "activeMonths": "1",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTripsPerMonth": "8"
+          },
+          0
+        ],
+        "at": [
+          {
+            "fareTier": "ordinary",
+            "applyTaxCredit730": "yes",
+            "activeMonths": "1",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTripsPerMonth": "9"
+          },
+          1
+        ],
+        "after": [
+          {
+            "fareTier": "ordinary",
+            "applyTaxCredit730": "yes",
+            "activeMonths": "1",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTripsPerMonth": "10"
+          },
+          1
+        ]
+      },
+      "monthlyToAnnual8v9MonthsCliff": {
+        "basis": "IT-ATM-BOUNDARY-MONTHLY-ANNUAL-9M: Ordinary commuter flips from 8×Monthly (€264.50 net) to Annual (€282.50 net at 9m and 10m)",
+        "field": "activeMonths",
+        "outputId": "cheapestOptionCode",
+        "before": [
+          {
+            "fareTier": "ordinary",
+            "applyTaxCredit730": "yes",
+            "activeMonths": "8",
+            "weekdayDays": "4",
+            "weekendDays": "0",
+            "extraTripsPerMonth": "2"
+          },
+          2
+        ],
+        "at": [
+          {
+            "fareTier": "ordinary",
+            "applyTaxCredit730": "yes",
+            "activeMonths": "9",
+            "weekdayDays": "4",
+            "weekendDays": "0",
+            "extraTripsPerMonth": "2"
+          },
+          3
+        ],
+        "after": [
+          {
+            "fareTier": "ordinary",
+            "applyTaxCredit730": "yes",
+            "activeMonths": "10",
+            "weekdayDays": "4",
+            "weekendDays": "0",
+            "extraTripsPerMonth": "2"
+          },
+          3
+        ]
+      },
+      "under27MonthlyToAnnual9v10MonthsCliff": {
+        "basis": "IT-ATM-BOUNDARY-UNDER27-10M: Under 27 flips from 9×Monthly (€160.38 net) to Annual (€162.00 net at 10m and 11m)",
+        "field": "activeMonths",
+        "outputId": "cheapestOptionCode",
+        "before": [
+          {
+            "fareTier": "under27",
+            "applyTaxCredit730": "yes",
+            "activeMonths": "9",
+            "weekdayDays": "4",
+            "weekendDays": "0",
+            "extraTripsPerMonth": "2"
+          },
+          2
+        ],
+        "at": [
+          {
+            "fareTier": "under27",
+            "applyTaxCredit730": "yes",
+            "activeMonths": "10",
+            "weekdayDays": "4",
+            "weekendDays": "0",
+            "extraTripsPerMonth": "2"
+          },
+          3
+        ],
+        "after": [
+          {
+            "fareTier": "under27",
+            "applyTaxCredit730": "yes",
+            "activeMonths": "11",
+            "weekdayDays": "4",
+            "weekendDays": "0",
+            "extraTripsPerMonth": "2"
+          },
+          3
+        ]
+      }
+    }
+  }
+}
