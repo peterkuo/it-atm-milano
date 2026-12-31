@@ -145,7 +145,7 @@ const messages = {
     pastUnavailable: 'La cronologia versioni è disponibile solo online.',
     installApple: 'In Safari tocca Condividi → Aggiungi alla schermata Home.',
     installAndroid: 'Nel menu del browser tocca Installa app o Aggiungi a schermata Home.',
-    author: 'Strumento gratuito e open source per pendolari, creato da TaiOne.',
+    author: "TaiOne suona come Taiwan. Se questi piccoli strumenti ti piacciono, spero che ti facciano amare un po’ di più anche Taiwan.",
     moreApps: 'Altre app di TaiOne ↗',
     feedback: 'Segnala un bug / suggerimenti'
   },
@@ -295,7 +295,7 @@ const messages = {
     pastUnavailable: 'Version history is only available online.',
     installApple: 'In Safari, tap Share → Add to Home Screen.',
     installAndroid: 'In your browser menu, tap Install app or Add to Home screen.',
-    author: 'Free, open-source commuter calculator by TaiOne.',
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
     moreApps: 'More apps by TaiOne ↗',
     feedback: 'Report a bug / suggestion'
   }
